@@ -1,0 +1,11 @@
+# IALABVOICE: el oído de IALABHOME en este Echo.  Lo arranca al encender; el programa y sus ajustes viven en
+# /data/local/ialabvoice (modo dual o simple en ialabvoice.conf).  Para quitarlo basta con borrar este fichero.
+service ialabvoice /system/bin/sh -c "while [ ! -x /data/local/ialabvoice/ialabvoice ]; do sleep 3; done; sleep 10; exec /system/bin/sh /data/local/ialabvoice/arranca.sh"
+    class main
+    user root
+    seclabel u:r:su:s0
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start ialabvoice

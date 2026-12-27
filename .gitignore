@@ -1,0 +1,8 @@
+# lo que no es nuestro o es privado
+*.o
+modelo/
+privado/
+*.conf
+*.pcm
+*.raw
+*.wav
