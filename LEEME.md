@@ -5,6 +5,22 @@ el Echo oye, IALABHOME entiende, hace la orden y contesta con su voz por el alta
 
 > «IALAB, enciende la luz del salón» · «IALAB, ¿qué temperatura hace fuera?» · «IALAB, ¿cuánto dan las placas?»
 
+## ⚠️ Riesgo de dejar el Echo inservible (brick): léelo antes
+
+Esto **no es un programa normal**: para meter IALABVOICE hay que desbloquear el Echo y cambiar su sistema. Puede salir mal.
+
+- **El desbloqueo (amonet) y la carga del Fire OS pueden dejar el Echo muerto (brick)** si se corta la luz, se mueve el
+  cable USB, el cable es malo o el Echo no es exactamente un **RS03QR (Echo Dot 2.ª gen., 2016)**. Casi siempre se puede
+  recuperar repitiendo el desbloqueo (el hilo de XDA explica cómo), pero **no está garantizado**.
+- **Se borran los datos del Echo** (`wipe data`): después hay que volver a configurar Alexa en su app.
+- Se cambia la política de seguridad del sistema (`/sepolicy`) y el arranque (`/system/etc/init`). Si falla, el Echo
+  puede no arrancar hasta repetir el paso desde TWRP.
+- **Pierdes la garantía** y Amazon no da soporte a un Echo modificado. Las actualizaciones de Amazon quedan cortadas
+  (si una se colara, podría deshacer el desbloqueo).
+- Úsalo **solo con tu propio Echo** y **bajo tu responsabilidad**. Si no estás dispuesto a perder el Echo, no lo hagas.
+
+El instalador lo vuelve a avisar y no hace nada peligroso sin que escribas **ACEPTO**.
+
 ## Dos modos (se cambian hablando)
 
 | Modo | Qué hace |

@@ -83,6 +83,18 @@ case "$E_ESTADO-$YA_ROOT" in
   *) ok "Echo de fábrica (o sin USB): hará falta desbloquearlo";;
 esac
 
+# --- antes de tocar nada: el riesgo, y que lo acepte por escrito ---
+echo
+echo "  ${R}${B}⚠  RIESGO DE BRICK (Echo inservible)${N}"
+if [ $YA_ROOT = 0 ]; then
+  echo "  Se va a DESBLOQUEAR el Echo (amonet), BORRAR sus datos y cargar el Fire OS en las dos ranuras."
+  echo "  Si se corta la luz, se mueve el USB o el Echo no es un RS03QR, puede quedar MUERTO. Casi siempre se"
+  echo "  recupera repitiendo el desbloqueo, pero NO está garantizado. Pierdes la garantía; Alexa hay que configurarla otra vez."
+fi
+echo "  Se cambia la seguridad del sistema (/sepolicy) y el arranque (/system/etc/init): si falla, puede no arrancar"
+echo "  hasta repetirlo desde TWRP. Solo con TU Echo y bajo TU responsabilidad (lee LEEME.md)."
+[ "$(pregunta "Escribe ACEPTO para seguir (cualquier otra cosa sale sin tocar nada)" "")" = ACEPTO ] || { echo "  No se ha tocado nada."; exit 0; }
+
 paso "3. Lo que hay que bajar a mano (Amazon y XDA piden un clic)"
 necesita=(); [ $YA_ROOT = 1 ] || necesita+=("$AMONET|$AMONET_SHA|$XDA (adjunto del primer mensaje)" "$FW|$FW_SHA|$FTVDB")
 necesita+=("$ROOT|$ROOT_SHA|$XDA (adjunto del primer mensaje)")
